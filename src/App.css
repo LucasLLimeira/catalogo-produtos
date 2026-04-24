@@ -1,0 +1,158 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: sans-serif;
+  background: #f0f0f0;
+  color: #333;
+}
+
+/* ── Header ── */
+.app-header {
+  background: white;
+  border-bottom: 1px solid #e5e5e5;
+  padding: 1rem 2rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.app-header h1 { font-size: 1.2rem; font-weight: 600; }
+.app-header .contagem {
+  font-size: 12px;
+  background: #eff6ff;
+  color: #2563eb;
+  padding: 3px 10px;
+  border-radius: 99px;
+}
+
+/* ── Layout desktop: sidebar + conteúdo ── */
+.layout {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 1.5rem;
+  max-width: 1200px;
+  margin: 1.5rem auto;
+  padding: 0 1.5rem;
+  align-items: start;
+}
+
+/* ── Sidebar com formulário ── */
+.sidebar {
+  background: white;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+  padding: 1.25rem;
+  position: sticky;
+  top: 1.5rem;
+}
+.sidebar h2 {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #5f6b7a;
+  margin-bottom: 1rem;
+}
+.sidebar label {
+  display: block;
+  font-size: 13px;
+  color: #555;
+  margin-bottom: 4px;
+  margin-top: 12px;
+}
+.sidebar input,
+.sidebar textarea {
+  width: 100%;
+  padding: 8px 10px;
+  font-size: 14px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-family: inherit;
+  background: #fafafa;
+  color: #333;
+  margin-top: 0.5rem;
+}
+/* Remove resize da textarea */
+.sidebar textarea {
+  resize: none;
+  height: 85px;
+}
+/* Remove setas do input number */
+.sidebar input[type="number"]::-webkit-inner-spin-button,
+.sidebar input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+}
+
+.sidebar button {
+  margin-top: 1rem;
+  width: 100%;
+  padding: 9px;
+  background: #4f46e5;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.sidebar button:hover { background: #4338ca; }
+
+/* ── Grid de produtos ── */
+.lista-produtos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+/* ── Card de produto ── */
+.produto-card {
+  background: white;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.produto-card img {
+  width: 100%;
+  height: 130px;
+  object-fit: cover;
+  display: block;
+  aspect-ratio: 300 / 130;
+}
+.produto-card .info { padding: 12px; }
+.produto-card h3 { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+.produto-card p { font-size: 12px; color: #5f6b7a; margin-bottom: 8px; line-height: 1.5; }
+.produto-card span { font-size: 15px; font-weight: 700; color: #4f46e5; }
+
+/* ── Botão remover ── */
+.btn-remover {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  padding: 6px;
+  background: #fee2e2;
+  color: #9b1c1c;
+  border: 1px solid #fca5a5;
+  border-radius: 6px;
+  font-size: 12px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.btn-remover:hover { background: #fecaca; }
+
+/* ── Preview imagem no formulário ── */
+.preview-imagem {
+  display: block;
+  width: 100%;
+  height: 130px;
+  margin-top: 0.75rem;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  object-fit: cover;
+  background: #f3f4f6;
+}
+
+/* ── Mobile: empilha sidebar em cima ── */
+@media (max-width: 768px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { position: static; }
+}
